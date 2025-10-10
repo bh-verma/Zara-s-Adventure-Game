@@ -1,7 +1,7 @@
 //function restart(){
-    let gameOver=document.getElementById("gameOverScreen");
-    gameOver.style.visibility="hidden";
-    gameOver.style.display="none";
+    // let gameOver=document.getElementById("gameOverScreen");
+    // gameOver.style.visibility="hidden";
+    // gameOver.style.display="none";
     function bark(){
     let woof=document.querySelector("audio");
     woof.play();
@@ -201,6 +201,3 @@ document.addEventListener("keydown",function(event){
 // function first(){
 //     restart();
 // }
-
-// WHAT IS LEFT ????
-// ADDING BUGS
