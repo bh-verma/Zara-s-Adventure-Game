@@ -4,20 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zara's Adventure Game</title>
-    <link rel="stylesheet" href="./zara_adventure_game.css"/>
+    <link rel="stylesheet" href="./audio/dog-bark-effect-382711.mp3"/>
 </head>
-<body>
+<body><!-- onload="first()" -->
+    <audio src="./dog-bark-effect-382711.mp3" onclick="bark()"></audio>
+    <!-- controls="true" if u dont add controlds in an audio tag it wont show -->
     <div id="upperbar">
         <div id="scorecard">
             <div id="heading">Treats Collected:</div>
             <div id="count"></div>
         </div>
+        <div id="clock">
+            <div>Time Left:</div>
+            <div id="timer"></div>
+        </div>
+    </div>
+    <div id="gameOverScreen">
+        <div id="status"></div>
+        <!-- <button id="restart" onclick="restart()">PLAY AGAIN !</button> -->
+        <div id="score"></div>
     </div>
     <div id="playground">
-        <div id="zara"></div>
+        <div id="zara">
+            <!-- <div id="nose"></div> to make zara smaller-->
+        </div>
     </div>
 </body>
 <script src="./zara_adventure_game.js">
-
 </script>
 </html>

@@ -1,7 +1,20 @@
+//function restart(){
+    let gameOver=document.getElementById("gameOverScreen");
+    gameOver.style.visibility="hidden";
+    gameOver.style.display="none";
+    function bark(){
+    let woof=document.querySelector("audio");
+    woof.play();
+//     let woof=document.createElement("audio");
+//     woof.setAttribute("id","audio");
+//     woof.setAttribute('src','./dog-bark-effect-382711.mp3');
+//     woof.play();
+//     body.removeChild(document.getElementById("audio"));
+}
 let n=(Math.floor(Math.random()*(7-4+1)))+4;
 let treatX=[];
 let treatY=[];
-let treatAll=[]
+//let treatAll=[]
 for(let i=1;i<=n;i++){
     let minX=100,maxX=1280;
     let minY=100,maxY=500;
@@ -31,6 +44,46 @@ const zara=document.getElementById("zara");
 const playground=document.getElementById("playground");
 let x=0;//distance from left
 let y=0;//distance from top
+
+let timer=document.getElementById("timer");
+let k=60;
+for(let i=0;i<=60;i++){
+    setTimeout(()=>{
+        let time;
+        if(k<10){
+            time=` 00:0${k}`;}
+        else if(k==60){
+            time=` 01:00`;}
+        else{
+            time=` 00:${k}`;}
+            
+        if(k==0 || inx==n){
+            if(inx==n){
+                let gameOver=document.getElementById("gameOverScreen");
+                gameOver.style.visibility="visible";
+                gameOver.style.display="flex";
+                let status=document.getElementById("status");
+                status.innerHTML=`YOU WON`;
+                let score=document.getElementById("score");
+                score.innerHTML=`Your score is : ${inx}`;
+                k=0;
+            }
+            else{
+                let gameOver=document.getElementById("gameOverScreen");
+                gameOver.style.visibility="visible";
+                gameOver.style.display="flex";
+                let status=document.getElementById("status");
+                status.innerHTML="YOU LOST TIME UP !";
+                let score=document.getElementById("score");
+                score.innerHTML=`Your score is : ${inx}`;
+                k=0;
+            }
+        }
+        timer.innerHTML=`${time}`;
+        --k;
+    },i*1000);
+}
+
 document.addEventListener("keydown",function(event){
     let keyPressed=event.key;
     if(keyPressed=="ArrowLeft"){
@@ -80,7 +133,7 @@ document.addEventListener("keydown",function(event){
         //zara left edge >treat right edge
         //zara top egde > treat bottom edge 
         //zara bottom edge < treat top edge
-        if(!((zaraW<treatX[i]) || (x>treatW) || (y>treatH) || (zaraH<treatY[i]))){
+        if(!((zaraW<treatX[i]+20) || (x+20>treatW-20) || (y+50>treatH-20) || (zaraH<treatY[i]+20))){
             let id="treat"+(i+1);
             let treat=document.getElementById(id);
     //we need an if check because without it --- IDs and loop index can get out of sync
@@ -90,6 +143,7 @@ document.addEventListener("keydown",function(event){
                 playground.removeChild(treat);
                 inx++;
                 score.innerHTML=inx;
+                bark();
             }
        }
    }
@@ -142,11 +196,11 @@ document.addEventListener("keydown",function(event){
 //}
 )
 
+// }
 
+// function first(){
+//     restart();
+// }
 
 // WHAT IS LEFT ????
 // ADDING BUGS
-// WOOF SOUND
-// TIMER
-// YOU WON YOU LOST
-// FIXING A BUG IN COLLISION LOGIC
